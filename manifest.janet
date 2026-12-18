@@ -11,7 +11,6 @@
    :entry "main.janet"
    :languages ["haskell"]
    :extensions {"haskell" ["hs" "lhs"]}
-   :lsp {"haskell" {:markers ["*.cabal" "stack.yaml" "cabal.project" "hie.yaml"] :single-file true}}
    :toolchains [{:id "haskell.cabal"
                  :language "haskell"
                  :detect ["cabal.project" "*.cabal"]

@@ -3,8 +3,6 @@
 # those capabilities when it later fires.
 
 (semantic/register-provider "haskell" "treesitter")
-(semantic/register-provider "haskell" "lsp")
-
 # ── Major mode ───────────────────────────────────────────────────────────────
 
 (major-mode/define "haskell-mode"
@@ -16,8 +14,6 @@
             (option/set-local "indent-width" width))})
 
 # ── Formatting ───────────────────────────────────────────────────────────────
-
-(formatter/register "haskell" {:command "fourmolu" :args @["--stdin-input-file" "Main.hs"]})
 
 # ── Test detection (HSpec `it "..."`) & run-gutter ───────────────────────────
 
@@ -74,3 +70,5 @@
 (keymap/set "g i" "lsp-implementation" :haskell-mode)
 (keymap/set "space c t" "haskell-run-test-at-cursor" :haskell-mode)
 (keymap/set "space c l" "haskell-hlint" :haskell-mode)
+
+(dofile (string (dyn :magma/plugin-dir) "/intel.janet"))
